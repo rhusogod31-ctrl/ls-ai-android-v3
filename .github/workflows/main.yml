@@ -21,8 +21,12 @@ jobs:
         with:
           java-version: "17"
           distribution: "temurin"
-          cache: "gradle"
-          cache-dependency-path: "JLS_AI_Android_APK_Project-v3/jls_ai_android_project/gradle/wrapper/gradle-wrapper.properties"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
 
       - name: Grant execute permission to gradlew
         run: chmod +x gradlew
@@ -35,3 +39,4 @@ jobs:
         with:
           name: app-debug-apk
           path: JLS_AI_Android_APK_Project-v3/jls_ai_android_project/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
